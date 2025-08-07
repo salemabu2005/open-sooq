@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>من نحن - OpenSooq Libya</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .about-container {
+            min-height: 100vh;
+            background: var(--bg-secondary);
+        }
+
+        .about-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: var(--spacing-2xl) 0;
+            text-align: center;
+        }
+
+        .about-header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+        }
+
+        .about-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+            line-height: 1.2;
+        }
+
+        .about-subtitle {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-2xl) var(--spacing-lg);
+        }
+
+        .about-section {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-2xl);
+            margin-bottom: var(--spacing-xl);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-lg);
+            text-align: center;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xl);
+            margin-top: var(--spacing-xl);
+        }
+
+        .mission-card,
+        .vision-card {
+            text-align: center;
+            padding: var(--spacing-xl);
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        .mission-card h3,
+        .vision-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .mission-card p,
+        .vision-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .mission-icon,
+        .vision-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--spacing-lg);
+            font-size: 2rem;
+            color: white;
+        }
+
+        .mission-icon {
+            background: var(--primary-color);
+        }
+
+        .vision-icon {
+            background: var(--secondary-color);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-xl);
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: var(--spacing-lg);
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-xl);
+        }
+
+        .team-member {
+            text-align: center;
+            padding: var(--spacing-lg);
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        .member-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--spacing-md);
+            color: white;
+            font-size: 2rem;
+            font-weight: 600;
+        }
+
+        .member-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .member-role {
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .member-bio {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-xl);
+        }
+
+        .value-card {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-md);
+            padding: var(--spacing-lg);
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .value-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .value-icon.trust {
+            background: var(--accent-color);
+        }
+
+        .value-icon.innovation {
+            background: var(--primary-color);
+        }
+
+        .value-icon.community {
+            background: var(--secondary-color);
+        }
+
+        .value-content h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .value-content p {
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .back-link {
+            position: absolute;
+            top: var(--spacing-lg);
+            right: var(--spacing-lg);
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            font-weight: 500;
+            transition: opacity 0.2s ease;
+        }
+
+        .back-link:hover {
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .about-title {
+                font-size: 2rem;
+            }
+
+            .mission-vision {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-section {
+                padding: var(--spacing-lg);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-title {
+                font-size: 1.75rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="about-container">
+        <!-- Header -->
+        <header class="about-header">
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-right"></i>
+                العودة للرئيسية
+            </a>
+            
+            <div class="about-header-content">
+                <h1 class="about-title">من نحن</h1>
+                <p class="about-subtitle">منصة الإعلانات المبوبة الأولى في ليبيا، نربط الناس ببعضهم البعض منذ 2020</p>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <main class="about-content">
+            <!-- Mission & Vision -->
+            <section class="about-section">
+                <h2 class="section-title">مهمتنا ورؤيتنا</h2>
+                <p class="section-subtitle">نسعى لتسهيل عملية البيع والشراء في ليبيا من خلال منصة موثوقة وسهلة الاستخدام</p>
+                
+                <div class="mission-vision">
+                    <div class="mission-card">
+                        <div class="mission-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3>مهمتنا</h3>
+                        <p>توفير منصة آمنة وموثوقة لربط البائعين والمشترين في ليبيا، وتسهيل عملية التداول التجاري بطريقة بسيطة وفعالة.</p>
+                    </div>
+                    
+                    <div class="vision-card">
+                        <div class="vision-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3>رؤيتنا</h3>
+                        <p>أن نكون المنصة الأولى للإعلانات المبوبة في ليبيا، ونكون الشريك الموثوق لكل من يريد بيع أو شراء أي شيء.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Statistics -->
+            <section class="about-section">
+                <h2 class="section-title">أرقام تتحدث عن نفسها</h2>
+                <p class="section-subtitle">إنجازاتنا في الأرقام</p>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">50,000+</div>
+                        <div class="stat-label">مستخدم نشط</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">100,000+</div>
+                        <div class="stat-label">إعلان منشور</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">25</div>
+                        <div class="stat-label">مدينة ليبية</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">معدل رضا العملاء</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Values -->
+            <section class="about-section">
+                <h2 class="section-title">قيمنا</h2>
+                <p class="section-subtitle">القيم التي نؤمن بها ونعمل بها</p>
+                
+                <div class="values-grid">
+                    <div class="value-card">
+                        <div class="value-icon trust">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="value-content">
+                            <h4>الثقة والأمان</h4>
+                            <p>نضع أمان المستخدمين في المقام الأول، ونضمن أن تكون جميع المعاملات آمنة وموثوقة.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="value-card">
+                        <div class="value-icon innovation">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <div class="value-content">
+                            <h4>الابتكار</h4>
+                            <p>نطور باستمرار منصتنا لتوفير أفضل تجربة مستخدم ممكنة مع أحدث التقنيات.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="value-card">
+                        <div class="value-icon community">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="value-content">
+                            <h4>المجتمع</h4>
+                            <p>نؤمن بقوة المجتمع الليبي ونسعى لبناء جسر يربط الناس ببعضهم البعض.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Team -->
+            <section class="about-section">
+                <h2 class="section-title">فريق العمل</h2>
+                <p class="section-subtitle">فريق متخصص من الخبراء الملتزمين بخدمة المجتمع الليبي</p>
+                
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="member-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3 class="member-name">أحمد محمد</h3>
+                        <p class="member-role">المدير التنفيذي</p>
+                        <p class="member-bio">خبرة 15 عام في مجال التكنولوجيا والتجارة الإلكترونية، يقود فريق العمل نحو تحقيق رؤية الشركة.</p>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="member-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3 class="member-name">فاطمة علي</h3>
+                        <p class="member-role">مديرة التطوير</p>
+                        <p class="member-bio">متخصصة في تطوير المواقع الإلكترونية مع خبرة في تصميم تجربة المستخدم.</p>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="member-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3 class="member-name">محمد حسن</h3>
+                        <p class="member-role">مدير التسويق</p>
+                        <p class="member-bio">خبير في التسويق الرقمي وبناء العلامات التجارية في السوق الليبي.</p>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="member-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3 class="member-name">سارة أحمد</h3>
+                        <p class="member-role">مديرة خدمة العملاء</p>
+                        <p class="member-bio">تضمن تقديم أفضل خدمة عملاء وتجربة مستخدم استثنائية لجميع عملائنا.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact -->
+            <section class="about-section">
+                <h2 class="section-title">تواصل معنا</h2>
+                <p class="section-subtitle">نحن هنا لمساعدتك في أي وقت</p>
+                
+                <div style="text-align: center; margin-top: var(--spacing-xl);">
+                    <div style="display: flex; justify-content: center; gap: var(--spacing-xl); flex-wrap: wrap;">
+                        <div style="text-align: center;">
+                            <i class="fas fa-envelope" style="font-size: 2rem; color: var(--primary-color); margin-bottom: var(--spacing-sm);"></i>
+                            <h4 style="margin-bottom: var(--spacing-xs);">البريد الإلكتروني</h4>
+                            <p style="color: var(--text-secondary);">info@opensooq.ly</p>
+                        </div>
+                        
+                        <div style="text-align: center;">
+                            <i class="fas fa-phone" style="font-size: 2rem; color: var(--primary-color); margin-bottom: var(--spacing-sm);"></i>
+                            <h4 style="margin-bottom: var(--spacing-xs);">الهاتف</h4>
+                            <p style="color: var(--text-secondary);">+218 91 234 5678</p>
+                        </div>
+                        
+                        <div style="text-align: center;">
+                            <i class="fas fa-map-marker-alt" style="font-size: 2rem; color: var(--primary-color); margin-bottom: var(--spacing-sm);"></i>
+                            <h4 style="margin-bottom: var(--spacing-xs);">العنوان</h4>
+                            <p style="color: var(--text-secondary);">طرابلس، ليبيا</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Animate stats on scroll
+        function animateStats() {
+            const stats = document.querySelectorAll('.stat-number');
+            stats.forEach(stat => {
+                const target = parseInt(stat.textContent.replace(/\D/g, ''));
+                let current = 0;
+                const increment = target / 50;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    stat.textContent = Math.floor(current).toLocaleString() + (stat.textContent.includes('+') ? '+' : '') + (stat.textContent.includes('%') ? '%' : '');
+                }, 50);
+            });
+        }
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    if (entry.target.classList.contains('stats-grid')) {
+                        animateStats();
+                    }
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        // Observe elements for animation
+        document.querySelectorAll('.about-section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add some interactivity
+            document.querySelectorAll('.team-member').forEach(member => {
+                member.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                    this.style.boxShadow = 'var(--shadow-lg)';
+                });
+                
+                member.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = 'none';
+                });
+            });
+        });
+    </script>
+</body>
+</html> 

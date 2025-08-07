@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نشر إعلان جديد - OpenSooq Libya</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .post-ad-container {
+            min-height: 100vh;
+            background: var(--bg-secondary);
+            padding: var(--spacing-xl) 0;
+        }
+
+        .post-ad-header {
+            background: white;
+            border-bottom: 1px solid var(--border-color);
+            padding: var(--spacing-lg) 0;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .post-ad-header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .post-ad-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .post-ad-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .back-button:hover {
+            color: var(--text-primary);
+        }
+
+        .post-ad-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+        }
+
+        /* Step-by-step Posting Guide */
+        .posting-guide {
+            background: var(--bg-secondary);
+            border: 2px solid var(--primary-color);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .posting-guide-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-lg);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .posting-guide-title i {
+            color: var(--primary-color);
+        }
+
+        .posting-steps {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .posting-step {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md);
+            background: var(--bg-primary);
+            border-radius: var(--radius-md);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .step-number {
+            background: var(--primary-color);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .step-content h4 {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .step-content p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .post-ad-form {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-2xl);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .form-section {
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-lg);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .section-title i {
+            color: var(--primary-color);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-sm);
+            font-size: 0.9rem;
+        }
+
+        .form-label.required::after {
+            content: ' *';
+            color: #ef4444;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: var(--spacing-md);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.2s ease;
+            background: var(--bg-secondary);
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: white;
+            box-shadow: 0 0 0 3px rgb(37 99 235 / 0.1);
+        }
+
+        .form-input.error,
+        .form-select.error,
+        .form-textarea.error {
+            border-color: #ef4444;
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .file-upload {
+            border: 2px dashed var(--border-color);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-xl);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: var(--bg-secondary);
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary-color);
+            background: white;
+        }
+
+        .file-upload.dragover {
+            border-color: var(--primary-color);
+            background: rgb(37 99 235 / 0.05);
+        }
+
+        .file-upload-icon {
+            font-size: 2rem;
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .file-upload-text {
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .file-upload-hint {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .image-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-md);
+        }
+
+        .preview-item {
+            position: relative;
+            aspect-ratio: 1;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            background: var(--bg-tertiary);
+        }
+
+        .preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .preview-remove {
+            position: absolute;
+            top: 0.25rem;
+            right: 0.25rem;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .price-input-group {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .price-input-group .form-input {
+            flex: 1;
+        }
+
+        .price-currency {
+            padding: var(--spacing-md);
+            background: var(--bg-tertiary);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .checkbox-input {
+            width: 1.25rem;
+            height: 1.25rem;
+            margin-top: 0.125rem;
+            accent-color: var(--primary-color);
+        }
+
+        .checkbox-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: flex-end;
+            margin-top: var(--spacing-2xl);
+            padding-top: var(--spacing-xl);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn {
+            padding: var(--spacing-md) var(--spacing-xl);
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border-color);
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:disabled {
+            background: var(--text-light);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: var(--spacing-xs);
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .success-message {
+            color: var(--accent-color);
+            font-size: 0.875rem;
+            margin-top: var(--spacing-xs);
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: var(--bg-tertiary);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        @media (max-width: 768px) {
+            .post-ad-form {
+                padding: var(--spacing-lg);
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .post-ad-header-content {
+                flex-direction: column;
+                gap: var(--spacing-md);
+                text-align: center;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .post-ad-content {
+                padding: 0 var(--spacing-md);
+            }
+
+            .post-ad-form {
+                padding: var(--spacing-md);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-store"></i>
+                </div>
+                <span>OpenSooq Libya</span>
+            </a>
+            
+            <nav class="nav">
+                <a href="index.html" class="nav-link">الرئيسية</a>
+                <a href="cars.html" class="nav-link">السيارات</a>
+                <a href="real-estate.html" class="nav-link">العقارات</a>
+                <a href="electronics.html" class="nav-link">الإلكترونيات</a>
+                <a href="jobs.html" class="nav-link">الوظائف</a>
+                <a href="services.html" class="nav-link">الخدمات</a>
+                <a href="fashon.html" class="nav-link">الملابس</a>
+                <a href="family.html" class="nav-link">الأسرة والأمومة</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                    <span>الوضع الليلي</span>
+                </button>
+                <button class="language-switcher" id="languageSwitcher">
+                    <i class="fas fa-globe"></i>
+                    <span>العربية</span>
+                </button>
+                <a href="login.html" class="auth-link login-link" id="loginLink">
+                    <i class="fas fa-sign-in-alt"></i>
+                    تسجيل الدخول
+                </a>
+                <a href="signup.html" class="auth-link signup-link" id="signupLink">
+                    <i class="fas fa-user-plus"></i>
+                    إنشاء حساب
+                </a>
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <button class="user-profile-btn" id="userProfileBtn">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="userName">المستخدم</span>
+                    </button>
+                    <button class="logout-btn" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        تسجيل الخروج
+                    </button>
+                </div>
+                <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="post-ad-container">
+        <!-- Page Header -->
+        <header class="post-ad-header">
+            <div class="post-ad-header-content">
+                <div>
+                    <h1 class="post-ad-title">نشر إعلان جديد</h1>
+                    <p class="post-ad-subtitle">أضف إعلانك في دقائق ووصل إلى آلاف المشترين</p>
+                </div>
+                <a href="dashboard.html" class="back-button">
+                    <i class="fas fa-arrow-right"></i>
+                    العودة للوحة التحكم
+                </a>
+            </div>
+        </header>
+
+        <!-- Form -->
+        <main class="post-ad-content">
+            <!-- Step-by-step Posting Guide -->
+            <div class="posting-guide">
+                <div class="posting-guide-title">
+                    <i class="fas fa-lightbulb"></i>
+                    دليل نشر الإعلان خطوة بخطوة
+                </div>
+                <div class="posting-steps">
+                    <div class="posting-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>اختر الفئة المناسبة</h4>
+                            <p>حدد الفئة التي تتناسب مع منتجك أو خدمتك لضمان وصولها للجمهور المناسب</p>
+                        </div>
+                    </div>
+                    <div class="posting-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>أضف عنوان جذاب ووصف مفصل</h4>
+                            <p>اكتب عنوان واضح ووصف شامل يتضمن جميع التفاصيل المهمة عن المنتج أو الخدمة</p>
+                        </div>
+                    </div>
+                    <div class="posting-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>حدد السعر بدقة</h4>
+                            <p>ضع سعر عادل ومنافس، يمكنك اختيار "قابل للتفاوض" إذا كنت مرن في السعر</p>
+                        </div>
+                    </div>
+                    <div class="posting-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>أضف صور عالية الجودة</h4>
+                            <p>ارفع صور واضحة ومتعددة الزوايا لتساعد المشترين على اتخاذ قرار الشراء</p>
+                        </div>
+                    </div>
+                    <div class="posting-step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h4>أضف معلومات التواصل</h4>
+                            <p>تأكد من صحة رقم الهاتف والموقع ليتمكن المهتمون من التواصل معك بسهولة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <form id="postAdForm" class="post-ad-form">
+                <!-- Progress Bar -->
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+                <!-- Basic Information -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-info-circle"></i>
+                        المعلومات الأساسية
+                    </h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="title" class="form-label required">عنوان الإعلان</label>
+                            <input type="text" id="title" name="title" class="form-input" required>
+                            <div class="error-message" id="titleError">يرجى إدخال عنوان الإعلان</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="category" class="form-label required">الفئة</label>
+                            <select id="category" name="category" class="form-select" required>
+                                <option value="">اختر الفئة</option>
+                                <option value="cars">السيارات</option>
+                                <option value="real-estate">العقارات</option>
+                                <option value="electronics">الإلكترونيات</option>
+                                <option value="jobs">الوظائف</option>
+                                <option value="services">الخدمات</option>
+                                <option value="clothing">الملابس</option>
+                                <option value="furniture">الأثاث</option>
+                                <option value="books">الكتب</option>
+                            </select>
+                            <div class="error-message" id="categoryError">يرجى اختيار الفئة</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="description" class="form-label required">وصف الإعلان</label>
+                        <textarea id="description" name="description" class="form-textarea" placeholder="اكتب وصفاً مفصلاً عن منتجك أو خدمتك..." required></textarea>
+                        <div class="error-message" id="descriptionError">يرجى إدخال وصف الإعلان</div>
+                    </div>
+                </div>
+
+                <!-- Price and Location -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-tag"></i>
+                        السعر والموقع
+                    </h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="price" class="form-label required">السعر</label>
+                            <div class="price-input-group">
+                                <input type="number" id="price" name="price" class="form-input" placeholder="0" required>
+                                <span class="price-currency">دينار ليبي</span>
+                            </div>
+                            <div class="error-message" id="priceError">يرجى إدخال السعر</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="location" class="form-label required">الموقع</label>
+                            <select id="location" name="location" class="form-select" required>
+                                <option value="">اختر المدينة</option>
+                                <option value="tripoli">طرابلس</option>
+                                <option value="benghazi">بنغازي</option>
+                                <option value="misrata">مصراتة</option>
+                                <option value="zawiya">الزاوية</option>
+                                <option value="sabha">سبها</option>
+                                <option value="tobruk">طبرق</option>
+                                <option value="derna">درنة</option>
+                                <option value="other">مدينة أخرى</option>
+                            </select>
+                            <div class="error-message" id="locationError">يرجى اختيار الموقع</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Images -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-images"></i>
+                        الصور
+                    </h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label">صور الإعلان (اختياري)</label>
+                        <div class="file-upload" id="fileUpload">
+                            <div class="file-upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <div class="file-upload-text">اسحب الصور هنا أو انقر للاختيار</div>
+                            <div class="file-upload-hint">يمكنك رفع حتى 10 صور، الحد الأقصى 5 ميجابايت لكل صورة</div>
+                            <input type="file" id="fileInput" multiple accept="image/*" style="display: none;">
+                        </div>
+                        <div class="image-preview" id="imagePreview"></div>
+                    </div>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-phone"></i>
+                        معلومات الاتصال
+                    </h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contactName" class="form-label required">اسم جهة الاتصال</label>
+                            <input type="text" id="contactName" name="contactName" class="form-input" required>
+                            <div class="error-message" id="contactNameError">يرجى إدخال اسم جهة الاتصال</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactPhone" class="form-label required">رقم الهاتف</label>
+                            <input type="tel" id="contactPhone" name="contactPhone" class="form-input" placeholder="+218" required>
+                            <div class="error-message" id="contactPhoneError">يرجى إدخال رقم الهاتف</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Options -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-cog"></i>
+                        خيارات إضافية
+                    </h2>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="negotiable" name="negotiable" class="checkbox-input">
+                        <label for="negotiable" class="checkbox-label">السعر قابل للتفاوض</label>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="urgent" name="urgent" class="checkbox-input">
+                        <label for="urgent" class="checkbox-label">إعلان عاجل (سيظهر في الأعلى)</label>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="premium" name="premium" class="checkbox-input">
+                        <label for="premium" class="checkbox-label">إعلان مميز (مزيد من المشاهدات)</label>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="window.location.href='dashboard.html'">
+                        <i class="fas fa-times"></i>
+                        إلغاء
+                    </button>
+                    <button type="submit" class="btn btn-primary" id="submitButton">
+                        <i class="fas fa-paper-plane"></i>
+                        نشر الإعلان
+                    </button>
+                </div>
+
+                <div class="success-message" id="successMessage">تم نشر الإعلان بنجاح!</div>
+            </form>
+        </main>
+    </div>
+
+    <script>
+        // Form elements
+        const form = document.getElementById('postAdForm');
+        const progressFill = document.getElementById('progressFill');
+        const submitButton = document.getElementById('submitButton');
+        const successMessage = document.getElementById('successMessage');
+
+        // File upload
+        const fileUpload = document.getElementById('fileUpload');
+        const fileInput = document.getElementById('fileInput');
+        const imagePreview = document.getElementById('imagePreview');
+        let uploadedFiles = [];
+
+        // Progress calculation
+        function updateProgress() {
+            const requiredFields = form.querySelectorAll('[required]');
+            const filledFields = Array.from(requiredFields).filter(field => field.value.trim() !== '');
+            const progress = (filledFields.length / requiredFields.length) * 100;
+            progressFill.style.width = progress + '%';
+        }
+
+        // File upload handling
+        fileUpload.addEventListener('click', () => fileInput.click());
+        
+        fileUpload.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fileUpload.classList.add('dragover');
+        });
+
+        fileUpload.addEventListener('dragleave', () => {
+            fileUpload.classList.remove('dragover');
+        });
+
+        fileUpload.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fileUpload.classList.remove('dragover');
+            const files = Array.from(e.dataTransfer.files);
+            handleFiles(files);
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            const files = Array.from(e.target.files);
+            handleFiles(files);
+        });
+
+        function handleFiles(files) {
+            files.forEach(file => {
+                if (file.type.startsWith('image/') && uploadedFiles.length < 10) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        uploadedFiles.push({
+                            file: file,
+                            url: e.target.result
+                        });
+                        updateImagePreview();
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        function updateImagePreview() {
+            imagePreview.innerHTML = '';
+            uploadedFiles.forEach((fileData, index) => {
+                const previewItem = document.createElement('div');
+                previewItem.className = 'preview-item';
+                previewItem.innerHTML = `
+                    <img src="${fileData.url}" alt="Preview">
+                    <button type="button" class="preview-remove" onclick="removeImage(${index})">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                imagePreview.appendChild(previewItem);
+            });
+        }
+
+        function removeImage(index) {
+            uploadedFiles.splice(index, 1);
+            updateImagePreview();
+        }
+
+        // Form validation
+        function validateField(field, errorId) {
+            const errorElement = document.getElementById(errorId);
+            if (!field.value.trim()) {
+                field.classList.add('error');
+                errorElement.classList.add('show');
+                return false;
+            } else {
+                field.classList.remove('error');
+                errorElement.classList.remove('show');
+                return true;
+            }
+        }
+
+        // Real-time validation
+        form.querySelectorAll('[required]').forEach(field => {
+            field.addEventListener('blur', () => {
+                const errorId = field.id + 'Error';
+                validateField(field, errorId);
+                updateProgress();
+            });
+        });
+
+        // Form submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validate all required fields
+            const requiredFields = form.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                const errorId = field.id + 'Error';
+                if (!validateField(field, errorId)) {
+                    isValid = false;
+                }
+            });
+            
+            if (isValid) {
+                // Show loading state
+                submitButton.disabled = true;
+                submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري النشر...';
+                
+                // Simulate API call
+                setTimeout(() => {
+                    submitButton.innerHTML = '<i class="fas fa-check"></i> تم النشر';
+                    successMessage.classList.add('show');
+                    
+                    // Redirect to dashboard after success
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 2000);
+                }, 3000);
+            }
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgress();
+        });
+    </script>
+</body>
+</html> 

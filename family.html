@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأسرة والأمومة - OpenSooq Libya</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-store"></i>
+                </div>
+                <span>OpenSooq Libya</span>
+            </a>
+            
+            <nav class="nav">
+                <a href="index.html" class="nav-link">الرئيسية</a>
+                <a href="cars.html" class="nav-link">السيارات</a>
+                <a href="real-estate.html" class="nav-link">العقارات</a>
+                <a href="electronics.html" class="nav-link">الإلكترونيات</a>
+                <a href="jobs.html" class="nav-link">الوظائف</a>
+                <a href="services.html" class="nav-link">الخدمات</a>
+                <a href="fashon.html" class="nav-link">الملابس</a>
+                <a href="family.html" class="nav-link active">الأسرة والأمومة</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                    <span>الوضع الليلي</span>
+                </button>
+                <button class="language-switcher" id="languageSwitcher">
+                    <i class="fas fa-globe"></i>
+                    <span>العربية</span>
+                </button>
+                <a href="login.html" class="auth-link login-link" id="loginLink">
+                    <i class="fas fa-sign-in-alt"></i>
+                    تسجيل الدخول
+                </a>
+                <a href="signup.html" class="auth-link signup-link" id="signupLink">
+                    <i class="fas fa-user-plus"></i>
+                    إنشاء حساب
+                </a>
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <button class="user-profile-btn" id="userProfileBtn">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="userName">المستخدم</span>
+                    </button>
+                    <button class="logout-btn" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        تسجيل الخروج
+                    </button>
+                </div>
+                <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Category Header -->
+    <section class="category-header">
+        <div class="category-header-container">
+            <div class="category-info">
+                <div class="category-icon-large">
+                    <i class="fas fa-baby"></i>
+                </div>
+                <div class="category-details">
+                    <h1 class="category-title">الأسرة والأمومة</h1>
+                    <p class="category-description">كل ما تحتاجه الأسرة والأطفال من منتجات وخدمات</p>
+                    <div class="category-stats">
+                        <span class="stat-item">
+                            <i class="fas fa-list"></i>
+                            234 إعلان متاح
+                        </span>
+                        <span class="stat-item">
+                            <i class="fas fa-eye"></i>
+                            5,432 زيارة هذا الشهر
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search and Filter Section -->
+    <section class="search-filter-section">
+        <div class="search-filter-container">
+            <form class="search-form" id="searchForm">
+                <input type="text" class="search-input" id="searchInput" placeholder="ابحث في منتجات الأسرة والأطفال..." aria-label="Search for family items">
+                <select class="search-input" id="subcategorySelect" aria-label="Select subcategory">
+                    <option value="">جميع الأقسام الفرعية</option>
+                    <option value="baby-care">منتجات العناية بالأطفال</option>
+                    <option value="toys">الألعاب والترفيه</option>
+                    <option value="clothing">ملابس الأطفال</option>
+                    <option value="furniture">أثاث الأطفال</option>
+                    <option value="feeding">منتجات التغذية</option>
+                    <option value="maternity">منتجات الأمومة</option>
+                    <option value="education">التعليم والكتب</option>
+                </select>
+                <button type="submit" class="search-button" id="searchButton">
+                    <i class="fas fa-search"></i>
+                    بحث
+                </button>
+            </form>
+            
+            <!-- Enhanced Price Filter -->
+            <div class="price-filter-container" id="priceFilter">
+                <div class="price-filter-title">
+                    <i class="fas fa-filter"></i>
+                    تصفية حسب السعر
+                </div>
+                <div class="price-filter-inputs">
+                    <input type="number" class="price-input" id="minPrice" placeholder="الحد الأدنى" min="0">
+                    <span>إلى</span>
+                    <input type="number" class="price-input" id="maxPrice" placeholder="الحد الأقصى" min="0">
+                    <button type="button" class="price-filter-button" id="applyPriceFilter">
+                        <i class="fas fa-check"></i>
+                        تطبيق
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subcategories Section -->
+    <section class="subcategories-section">
+        <div class="subcategories-container">
+            <h2 class="section-title">الأقسام الفرعية</h2>
+            
+            <div class="subcategories-grid">
+                <div class="subcategory-card">
+                    <div class="subcategory-icon">
+                        <i class="fas fa-baby-carriage"></i>
+                    </div>
+                    <h3 class="subcategory-title">منتجات العناية بالأطفال</h3>
+                    <p class="subcategory-count">45 إعلان</p>
+                </div>
+
+                <div class="subcategory-card">
+                    <div class="subcategory-icon">
+                        <i class="fas fa-dice"></i>
+                    </div>
+                    <h3 class="subcategory-title">الألعاب والترفيه</h3>
+                    <p class="subcategory-count">67 إعلان</p>
+                </div>
+
+                <div class="subcategory-card">
+                    <div class="subcategory-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h3 class="subcategory-title">ملابس الأطفال</h3>
+                    <p class="subcategory-count">89 إعلان</p>
+                </div>
+
+                <div class="subcategory-card">
+                    <div class="subcategory-icon">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <h3 class="subcategory-title">أثاث الأطفال</h3>
+                    <p class="subcategory-count">23 إعلان</p>
+                </div>
+
+                <div class="subcategory-card">
+                    <div class="subcategory-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3 class="subcategory-title">منتجات التغذية</h3>
+                    <p class="subcategory-count">34 إعلان</p>
+                </div>
+
+                <div class="subcategory-card">
+                    <div class="subcategory-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 class="subcategory-title">منتجات الأمومة</h3>
+                    <p class="subcategory-count">28 إعلان</p>
+                </div>
+
+                <div class="subcategory-card">
+                    <div class="subcategory-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3 class="subcategory-title">التعليم والكتب</h3>
+                    <p class="subcategory-count">19 إعلان</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Listings -->
+    <section class="listings-section">
+        <div class="listings-container">
+            <h2 class="section-title">إعلانات مميزة</h2>
+            
+            <div class="listings-grid">
+                <article class="listing-card fade-in" style="position: relative;">
+                    <button class="favorite-button" data-listing-id="family1" aria-label="Add to favorites">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <div class="listing-image">
+                        <i class="fas fa-baby-carriage"></i>
+                    </div>
+                    <div class="listing-content">
+                        <h3 class="listing-title">عربة أطفال حديثة - حالة ممتازة</h3>
+                        <div class="listing-price">450 دينار</div>
+                        <div class="listing-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            طرابلس، ليبيا
+                        </div>
+                        <div class="delivery-payment-info">
+                            <span class="info-badge delivery">
+                                <i class="fas fa-truck"></i>
+                                توصيل متاح
+                            </span>
+                            <span class="info-badge payment">
+                                <i class="fas fa-money-bill-wave"></i>
+                                دفع عند الاستلام
+                            </span>
+                        </div>
+                        <div class="listing-meta">
+                            <span class="listing-date">منذ ساعة</span>
+                            <span class="listing-views">
+                                <i class="fas fa-eye"></i>
+                                12 مشاهدة
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="listing-card fade-in" style="position: relative;">
+                    <button class="favorite-button" data-listing-id="family2" aria-label="Add to favorites">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <div class="listing-image">
+                        <i class="fas fa-dice"></i>
+                    </div>
+                    <div class="listing-content">
+                        <h3 class="listing-title">مجموعة ألعاب تعليمية للأطفال</h3>
+                        <div class="listing-price">120 دينار</div>
+                        <div class="listing-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            بنغازي، ليبيا
+                        </div>
+                        <div class="delivery-payment-info">
+                            <span class="info-badge delivery">
+                                <i class="fas fa-shipping-fast"></i>
+                                توصيل سريع
+                            </span>
+                        </div>
+                        <div class="listing-meta">
+                            <span class="listing-date">منذ 3 ساعات</span>
+                            <span class="listing-views">
+                                <i class="fas fa-eye"></i>
+                                28 مشاهدة
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="listing-card fade-in" style="position: relative;">
+                    <button class="favorite-button" data-listing-id="family3" aria-label="Add to favorites">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <div class="listing-image">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <div class="listing-content">
+                        <h3 class="listing-title">ملابس أطفال مقاسات متنوعة</h3>
+                        <div class="listing-price">80 دينار</div>
+                        <div class="listing-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            مصراتة، ليبيا
+                        </div>
+                        <div class="delivery-payment-info">
+                            <span class="info-badge payment">
+                                <i class="fas fa-credit-card"></i>
+                                دفع آمن
+                            </span>
+                        </div>
+                        <div class="listing-meta">
+                            <span class="listing-date">منذ 5 ساعات</span>
+                            <span class="listing-views">
+                                <i class="fas fa-eye"></i>
+                                35 مشاهدة
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="listing-card fade-in" style="position: relative;">
+                    <button class="favorite-button" data-listing-id="family4" aria-label="Add to favorites">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <div class="listing-image">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <div class="listing-content">
+                        <h3 class="listing-title">سرير أطفال خشبي مع مرتبة</h3>
+                        <div class="listing-price">680 دينار</div>
+                        <div class="listing-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            طرابلس، ليبيا
+                        </div>
+                        <div class="delivery-payment-info">
+                            <span class="info-badge delivery">
+                                <i class="fas fa-truck"></i>
+                                توصيل متاح
+                            </span>
+                            <span class="info-badge payment">
+                                <i class="fas fa-money-bill-wave"></i>
+                                دفع عند الاستلام
+                            </span>
+                        </div>
+                        <div class="listing-meta">
+                            <span class="listing-date">منذ يوم</span>
+                            <span class="listing-views">
+                                <i class="fas fa-eye"></i>
+                                45 مشاهدة
+                            </span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">OpenSooq Libya</h3>
+                    <p class="footer-description">منصة الإعلانات الأولى في ليبيا</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-subtitle">الفئات</h4>
+                    <ul class="footer-links">
+                        <li><a href="cars.html">السيارات</a></li>
+                        <li><a href="real-estate.html">العقارات</a></li>
+                        <li><a href="electronics.html">الإلكترونيات</a></li>
+                        <li><a href="jobs.html">الوظائف</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-subtitle">الدعم</h4>
+                    <ul class="footer-links">
+                        <li><a href="contact.html">اتصل بنا</a></li>
+                        <li><a href="about.html">من نحن</a></li>
+                        <li><a href="terms.html">الشروط والأحكام</a></li>
+                        <li><a href="privacy.html">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-subtitle">تواصل معنا</h4>
+                    <div class="footer-contact">
+                        <p><i class="fas fa-phone"></i> +218 21 123 4567</p>
+                        <p><i class="fas fa-envelope"></i> info@opensooq.ly</p>
+                        <p><i class="fas fa-map-marker-alt"></i> طرابلس، ليبيا</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 OpenSooq Libya. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Enhanced Floating Post Button -->
+    <a href="post-ad.html" class="post-ad-button" id="floatingPostButton">
+        <i class="fas fa-plus"></i>
+        نشر إعلان
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>

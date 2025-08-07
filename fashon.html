@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الملابس - OpenSooq Libya</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-store"></i>
+                </div>
+                <span>OpenSooq Libya</span>
+            </a>
+            
+            <nav class="nav">
+                <a href="index.html" class="nav-link">الرئيسية</a>
+                <a href="cars.html" class="nav-link">السيارات</a>
+                <a href="real-estate.html" class="nav-link">العقارات</a>
+                <a href="electronics.html" class="nav-link">الإلكترونيات</a>
+                <a href="jobs.html" class="nav-link">الوظائف</a>
+                <a href="services.html" class="nav-link">الخدمات</a>
+                <a href="fashon.html" class="nav-link active">الملابس</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="language-switcher">
+                    <i class="fas fa-globe"></i>
+                    <span>العربية</span>
+                </button>
+                <a href="login.html" class="auth-link login-link">
+                    <i class="fas fa-sign-in-alt"></i>
+                    تسجيل الدخول
+                </a>
+                <a href="signup.html" class="auth-link signup-link">
+                    <i class="fas fa-user-plus"></i>
+                    إنشاء حساب
+                </a>
+                <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="search-container">
+            <h1 class="search-title">ابحث في قسم الملابس</h1>
+            <p class="search-subtitle">اكتشف أفضل العروض على الملابس والأزياء</p>
+            
+            <form class="search-form">
+                <input type="text" class="search-input" placeholder="ابحث عن ملابس رجالية، نسائية، أطفال..." aria-label="Search for fashion">
+                <select class="search-input" aria-label="Select fashion category">
+                    <option value="">جميع الملابس</option>
+                    <option value="men">رجالي</option>
+                    <option value="women">نسائي</option>
+                    <option value="kids">أطفال</option>
+                    <option value="shoes">أحذية</option>
+                    <option value="accessories">إكسسوارات</option>
+                </select>
+                <button type="submit" class="search-button">
+                    <i class="fas fa-search"></i>
+                    بحث
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Fashion Categories Section -->
+    <section class="categories-section">
+        <div class="categories-container">
+            <h2 class="section-title">أنواع الملابس</h2>
+            
+            <div class="categories-grid">
+                <a href="#" class="category-card fade-in">
+                    <div class="category-icon">
+                        <i class="fas fa-male"></i>
+                    </div>
+                    <h3 class="category-title">رجالي</h3>
+                    <p class="category-count">234 إعلان</p>
+                </a>
+
+                <a href="#" class="category-card fade-in">
+                    <div class="category-icon">
+                        <i class="fas fa-female"></i>
+                    </div>
+                    <h3 class="category-title">نسائي</h3>
+                    <p class="category-count">345 إعلان</p>
+                </a>
+
+                <a href="#" class="category-card fade-in">
+                    <div class="category-icon">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <h3 class="category-title">أطفال</h3>
+                    <p class="category-count">156 إعلان</p>
+                </a>
+
+                <a href="#" class="category-card fade-in">
+                    <div class="category-icon">
+                        <i class="fas fa-shoe-prints"></i>
+                    </div>
+                    <h3 class="category-title">أحذية</h3>
+                    <p class="category-count">89 إعلان</p>
+                </a>
+
+                <a href="#" class="category-card fade-in">
+                    <div class="category-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3 class="category-title">إكسسوارات</h3>
+                    <p class="category-count">67 إعلان</p>
+                </a>
+
+                <a href="#" class="category-card fade-in">
+                    <div class="category-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h3 class="category-title">أخرى</h3>
+                    <p class="category-count">45 إعلان</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fashion Listings Section -->
+    <section class="listings-section">
+        <div class="listings-container">
+            <h2 class="section-title">إعلانات الملابس</h2>
+            
+            <div class="listings-grid">
+                <article class="listing-card fade-in">
+                    <div class="listing-image">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <div class="listing-content">
+                        <h3 class="listing-title">بدلة رجالية رسمية</h3>
+                        <div class="listing-price">450 دينار</div>
+                        <div class="listing-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            طرابلس، ليبيا
+                        </div>
+                        <div class="listing-meta">
+                            <span class="listing-date">منذ ساعتين</span>
+                            <span class="listing-views">
+                                <i class="fas fa-eye"></i>
+                                18 مشاهدة
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="listing-card fade-in">
+                    <div class="listing-image">
+                        <i class="fas fa-female"></i>
+                    </div>
+                    <div class="listing-content">
+                        <h3 class="listing-title">فستان سهرة أنيق</h3>
+                        <div class="listing-price">600 دينار</div>
+                        <div class="listing-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            بنغازي، ليبيا
+                        </div>
+                        <div class="listing-meta">
+                            <span class="listing-date">منذ 5 ساعات</span>
+                            <span class="listing-views">
+                                <i class="fas fa-eye"></i>
+                                25 مشاهدة
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="listing-card fade-in">
+                    <div class="listing-image">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <div class="listing-content">
+                        <h3 class="listing-title">ملابس أطفال جديدة</h3>
+                        <div class="listing-price">250 دينار</div>
+                        <div class="listing-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            مصراتة، ليبيا
+                        </div>
+                        <div class="listing-meta">
+                            <span class="listing-date">منذ يوم</span>
+                            <span class="listing-views">
+                                <i class="fas fa-eye"></i>
+                                30 مشاهدة
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="listing-card fade-in">
+                    <div class="listing-image">
+                        <i class="fas fa-shoe-prints"></i>
+                    </div>
+                    <div class="listing-content">
+                        <h3 class="listing-title">أحذية رياضية - نايك</h3>
+                        <div class="listing-price">350 دينار</div>
+                        <div class="listing-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            سرت، ليبيا
+                        </div>
+                        <div class="listing-meta">
+                            <span class="listing-date">منذ 3 ساعات</span>
+                            <span class="listing-views">
+                                <i class="fas fa-eye"></i>
+                                42 مشاهدة
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="listing-card fade-in">
+                    <div class="listing-image">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <div class="listing-content">
+                        <h3 class="listing-title">ساعة يد فاخرة</h3>
+                        <div class="listing-price">800 دينار</div>
+                        <div class="listing-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            الزاوية، ليبيا
+                        </div>
+                        <div class="listing-meta">
+                            <span class="listing-date">منذ يوم</span>
+                            <span class="listing-views">
+                                <i class="fas fa-eye"></i>
+                                67 مشاهدة
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="listing-card fade-in">
+                    <div class="listing-image">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <div class="listing-content">
+                        <h3 class="listing-title">جاكيت شتوي دافئ</h3>
+                        <div class="listing-price">400 دينار</div>
+                        <div class="listing-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            طبرق، ليبيا
+                        </div>
+                        <div class="listing-meta">
+                            <span class="listing-date">منذ يومين</span>
+                            <span class="listing-views">
+                                <i class="fas fa-eye"></i>
+                                55 مشاهدة
+                            </span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Post Button -->
+    <a href="post-ad.html" aria-label="Post a new fashion advertisement">
+        <button class="floating-post-button">
+            <i class="fas fa-plus"></i>
+        </button>
+    </a>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>OpenSooq Libya</h3>
+                    <p>منصة الإعلانات الأولى في ليبيا. اشتري وبيع بسهولة وأمان.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>الفئات</h3>
+                    <ul>
+                        <li><a href="cars.html">السيارات</a></li>
+                        <li><a href="real-estate.html">العقارات</a></li>
+                        <li><a href="electronics.html">الإلكترونيات</a></li>
+                        <li><a href="jobs.html">الوظائف</a></li>
+                        <li><a href="services.html">الخدمات</a></li>
+                        <li><a href="fashon.html">الأزياء</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>المساعدة</h3>
+                    <ul>
+                        <li><a href="how-to-post.html">كيفية النشر</a></li>
+                        <li><a href="privacy.html">الأمان والخصوصية</a></li>
+                        <li><a href="about.html">من نحن</a></li>
+                        <li><a href="terms.html">الشروط والأحكام</a></li>
+                        <li><a href="privacy-policy.html">سياسة الخصوصية</a></li>
+                        <li><a href="contact.html">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>الحساب</h3>
+                    <ul>
+                        <li><a href="login.html">تسجيل الدخول</a></li>
+                        <li><a href="signup.html">إنشاء حساب</a></li>
+                        <li><a href="dashboard.html">لوحة التحكم</a></li>
+                        <li><a href="post-ad.html">نشر إعلان</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>تابعنا</h3>
+                    <ul>
+                        <li><a href="https://www.facebook.com/OpenSooq.libya"><i class="fab fa-facebook"></i> فيسبوك</a></li>
+                        <li><a href="https://x.com/OpenSooqLibya"><i class="fab fa-twitter"></i> تويتر</a></li>
+                        <li><a href="https://www.instagram.com/opensooqlibya/"><i class="fab fa-instagram"></i> إنستغرام</a></li>
+                        <li><a href="https://www.youtube.com/opensooq"><i class="fab fa-youtube"></i> يوتيوب</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 OpenSooq Libya. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenSooq Libya - منصة الإعلانات </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-store"></i>
+                </div>
+                <span>OpenSooq Libya</span>
+            </a>
+            
+            <nav class="nav">
+                <a href="index.html" class="nav-link active">الرئيسية</a>
+                <a href="cars.html" class="nav-link">السيارات</a>
+                <a href="real-estate.html" class="nav-link">العقارات</a>
+                <a href="electronics.html" class="nav-link">الإلكترونيات</a>
+                <a href="jobs.html" class="nav-link">الوظائف</a>
+                <a href="services.html" class="nav-link">الخدمات</a>
+                <a href="fashon.html" class="nav-link">الملابس</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                    <span>الوضع الليلي</span>
+                </button>
+                <button class="language-switcher" id="languageSwitcher">
+                    <i class="fas fa-globe"></i>
+                    <span>العربية</span>
+                </button>
+                <a href="login.html" class="auth-link login-link" id="loginLink">
+                    <i class="fas fa-sign-in-alt"></i>
+                    تسجيل الدخول
+                </a>
+                <a href="signup.html" class="auth-link signup-link" id="signupLink">
+                    <i class="fas fa-user-plus"></i>
+                    إنشاء حساب
+                </a>
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <button class="user-profile-btn" id="userProfileBtn">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="userName">المستخدم</span>
+                    </button>
+                    <button class="logout-btn" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        تسجيل الخروج
+                    </button>
+                </div>
+                <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="search-container">
+            <h1 class="search-title">ابحث عن أي شيء في ليبيا</h1>
+            <p class="search-subtitle">منصة الإعلانات الأولى في ليبيا - اشتري وبيع بسهولة</p>
+            
+            <form class="search-form" id="searchForm">
+                <input type="text" class="search-input" id="searchInput" placeholder="ابحث عن سيارات، عقارات، إلكترونيات..." aria-label="Search for items">
+                <select class="search-input" id="categorySelect" aria-label="Select category">
+                    <option value="">جميع الفئات</option>
+                    <option value="cars">السيارات</option>
+                    <option value="real-estate">العقارات</option>
+                    <option value="electronics">الإلكترونيات</option>
+                    <option value="jobs">الوظائف</option>
+                    <option value="services">الخدمات</option>
+                    <option value="family">الأسرة والأمومة</option>
+                </select>
+                <button type="submit" class="search-button" id="searchButton">
+                    <i class="fas fa-search"></i>
+                    بحث
+                </button>
+            </form>
+            
+            <!-- Enhanced Price Filter -->
+            <div class="price-filter-container" id="priceFilter">
+                <div class="price-filter-title">
+                    <i class="fas fa-filter"></i>
+                    تصفية حسب السعر
+                </div>
+                <div class="price-filter-inputs">
+                    <input type="number" class="price-input" id="minPrice" placeholder="الحد الأدنى" min="0">
+                    <span>إلى</span>
+                    <input type="number" class="price-input" id="maxPrice" placeholder="الحد الأقصى" min="0">
+                    <button type="button" class="price-filter-button" id="applyPriceFilter">
+                        <i class="fas fa-check"></i>
+                        تطبيق
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <div class="categories-container">
+            <h2 class="section-title">تصفح الفئات</h2>
+            
+            <div class="categories-grid">
+                <a href="cars.html" class="category-card fade-in">
+                    <div class="category-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3 class="category-title">السيارات</h3>
+                    <p class="category-count">1,234 إعلان</p>
+                </a>
+
+                <a href="real-estate.html" class="category-card fade-in">
+                    <div class="category-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3 class="category-title">العقارات</h3>
+                    <p class="category-count">856 إعلان</p>
+                </a>
+
+                <a href="electronics.html" class="category-card fade-in">
+                    <div class="category-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="category-title">الإلكترونيات</h3>
+                    <p class="category-count">2,341 إعلان</p>
+                </a>
+
+                <a href="jobs.html" class="category-card fade-in">
+                    <div class="category-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3 class="category-title">الوظائف</h3>
+                    <p class="category-count">567 إعلان</p>
+                </a>
+
+                <a href="services.html" class="category-card fade-in">
+                    <div class="category-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3 class="category-title">الخدمات</h3>
+                    <p class="category-count">432 إعلان</p>
+                </a>
+
+                <a href="fashon.html" class="category-card fade-in">
+                    <div class="category-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h3 class="category-title">الملابس</h3>
+                    <p class="category-count">789 إعلان</p>
+                </a>
+
+                <a href="family.html" class="category-card fade-in">
+                    <div class="category-icon">
+                        <i class="fas fa-baby"></i>
+                    </div>
+                    <h3 class="category-title">الأسرة والأمومة</h3>
+                    <p class="category-count">234 إعلان</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Listings -->
+    <section class="listings-section">
+        <div class="listings-container">
+            <h2 class="section-title">إعلانات مميزة</h2>
+            
+            <div class="listings-grid">
+                <article class="listing-card fade-in" style="position: relative;">
+                    <button class="favorite-button" data-listing-id="1" aria-label="Add to favorites">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <div class="listing-image">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="listing-content">
+                        <h3 class="listing-title">سيارة تويوتا كامري 2020</h3>
+                        <div class="listing-price">85,000 دينار</div>
+                        <div class="listing-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            طرابلس، ليبيا
+                        </div>
+                        <div class="delivery-payment-info">
+                            <span class="info-badge delivery">
+                                <i class="fas fa-truck"></i>
+                                توصيل متاح
+                            </span>
+                            <span class="info-badge payment">
+                                <i class="fas fa-money-bill-wave"></i>
+                                دفع عند الاستلام
+                            </span>
+                        </div>
+                        <div class="listing-meta">
+                            <span class="listing-date">منذ ساعتين</span>
+                            <span class="listing-views">
+                                <i class="fas fa-eye"></i>
+                                45 مشاهدة
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="listing-card fade-in" style="position: relative;">
+                    <button class="favorite-button" data-listing-id="2" aria-label="Add to favorites">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <div class="listing-image">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="listing-content">
+                        <h3 class="listing-title">شقة للإيجار في بنغازي</h3>
+                        <div class="listing-price">1,200 دينار/شهر</div>
+                        <div class="listing-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            بنغازي، ليبيا
+                        </div>
+                        <div class="delivery-payment-info">
+                            <span class="info-badge payment">
+                                <i class="fas fa-credit-card"></i>
+                                دفع شهري
+                            </span>
+                        </div>
+                        <div class="listing-meta">
+                            <span class="listing-date">منذ 3 ساعات</span>
+                            <span class="listing-views">
+                                <i class="fas fa-eye"></i>
+                                23 مشاهدة
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="listing-card fade-in" style="position: relative;">
+                    <button class="favorite-button" data-listing-id="3" aria-label="Add to favorites">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <div class="listing-image">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="listing-content">
+                        <h3 class="listing-title">آيفون 13 برو - جديد</h3>
+                        <div class="listing-price">3,500 دينار</div>
+                        <div class="listing-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            مصراتة، ليبيا
+                        </div>
+                        <div class="delivery-payment-info">
+                            <span class="info-badge delivery">
+                                <i class="fas fa-shipping-fast"></i>
+                                توصيل سريع
+                            </span>
+                            <span class="info-badge payment">
+                                <i class="fas fa-money-bill-wave"></i>
+                                دفع عند الاستلام
+                            </span>
+                        </div>
+                        <div class="listing-meta">
+                            <span class="listing-date">منذ 5 ساعات</span>
+                            <span class="listing-views">
+                                <i class="fas fa-eye"></i>
+                                67 مشاهدة
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="listing-card fade-in">
+                    <div class="listing-image">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="listing-content">
+                        <h3 class="listing-title">مطلوب مهندس مدني</h3>
+                        <div class="listing-price">2,500 دينار/شهر</div>
+                        <div class="listing-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            طرابلس، ليبيا
+                        </div>
+                        <div class="listing-meta">
+                            <span class="listing-date">منذ يوم</span>
+                            <span class="listing-views">
+                                <i class="fas fa-eye"></i>
+                                89 مشاهدة
+                            </span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Post Button -->
+<a href="post-ad.html" aria-label="Post a new advertisement">
+    <button class="floating-post-button">
+        <i class="fas fa-plus"></i>
+    </button>
+</a>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>OpenSooq Libya</h3>
+                    <p>منصة الإعلانات الأولى في ليبيا. اشتري وبيع بسهولة وأمان.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>الفئات</h3>
+                    <ul>
+                        <li><a href="cars.html">السيارات</a></li>
+                        <li><a href="real-estate.html">العقارات</a></li>
+                        <li><a href="electronics.html">الإلكترونيات</a></li>
+                        <li><a href="jobs.html">الوظائف</a></li>
+                        <li><a href="services.html">الخدمات</a></li>
+                        <li><a href="fashon.html">الأزياء</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>المساعدة</h3>
+                    <ul>
+                        <li><a href="how-to-post.html">كيفية النشر</a></li>
+                        <li><a href="privacy.html">الأمان والخصوصية</a></li>
+                        <li><a href="about.html">من نحن</a></li>
+                        <li><a href="terms.html">الشروط والأحكام</a></li>
+                        <li><a href="privacy-policy.html">سياسة الخصوصية</a></li>
+                        <li><a href="contact.html">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>الحساب</h3>
+                    <ul>
+                        <li><a href="login.html">تسجيل الدخول</a></li>
+                        <li><a href="signup.html">إنشاء حساب</a></li>
+                        <li><a href="dashboard.html">لوحة التحكم</a></li>
+                        <li><a href="post-ad.html">نشر إعلان</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>تابعنا</h3>
+                    <ul>
+                        <li><a href="https://www.facebook.com/OpenSooq.libya"><i class="fab fa-facebook"></i> فيسبوك</a></li>
+                        <li><a href="https://x.com/OpenSooqLibya"><i class="fab fa-twitter"></i> تويتر</a></li>
+                        <li><a href="https://www.instagram.com/opensooqlibya/"><i class="fab fa-instagram"></i> إنستغرام</a></li>
+                        <li><a href="https://www.youtube.com/opensooq"><i class="fab fa-youtube"></i> يوتيوب</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 OpenSooq Libya. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Enhanced Floating Post Button -->
+    <a href="post-ad.html" class="post-ad-button" id="floatingPostButton">
+        <i class="fas fa-plus"></i>
+        نشر إعلان
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html> 
